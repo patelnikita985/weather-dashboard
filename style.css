@@ -1,0 +1,212 @@
+:root {
+  --bg-color: #f0f4f8;
+  --card-bg: #ffffff;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #cbd5e1;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.5;
+  padding: 1.5rem 1rem;
+}
+
+main, .container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+header h1, h1 {
+  font-size: 1.75rem;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.subtitle, header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Input और Button को सुंदर बनाने का स्टाइल */
+form {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+input[type="text"], #city {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  outline: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus, #city:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+button, #search-btn {
+  padding: 0.85rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover:not(:disabled), #search-btn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+button:active:not(:disabled), #search-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* एरर और स्टेटस मैसेज */
+.status-area, #status {
+  min-height: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-error {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  padding: 0.75rem;
+  border-radius: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* अभी का मौसम कार्ड */
+.current-card, #current-weather {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.current-card.hidden, #current-weather.hidden {
+  display: none;
+}
+
+.current-location h2 {
+  font-size: 1.45rem;
+}
+
+.current-condition {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.8rem;
+  background-color: #e0e7ff;
+  color: var(--primary);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.current-temp {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* 5 दिनों का पूर्वानुमान */
+h2, h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.85rem;
+}
+
+.forecast-grid, #forecast-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+}
+
+.forecast-card {
+  background: var(--card-bg);
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.forecast-date {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.forecast-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.forecast-temps {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.temp-min {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+@media (max-width: 700px) {
+  .forecast-grid, #forecast-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .forecast-grid, #forecast-container {
+    grid-template-columns: 1fr;
+  }
+  form {
+    flex-direction: column;
+  }
+  }
