@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <header>
+      <h1>Live Weather Dashboard</h1>
+      <p class="subtitle">Check real-time weather and 5-day forecast.</p>
+    </header>
+
+    <form id="form">
+      <input type="text" id="city" placeholder="Enter city name (e.g. Mehsana, Pune)..." />
+      <button type="submit" id="search-btn">Search</button>
+    </form>
+
+    <div id="status" role="status"></div>
+
+    <section id="current-weather" class="current-card hidden"></section>
+    <section id="forecast-container" class="forecast-grid hidden"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+                            
